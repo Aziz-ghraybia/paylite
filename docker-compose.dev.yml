@@ -1,0 +1,13 @@
+# Development helper: runs only the database, loading the schema and seed on first start.
+# The full Compose file (frontend, backend, database) comes with milestone 3.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: paylite
+      POSTGRES_PASSWORD: paylite-dev-fake
+      POSTGRES_DB: paylite
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./app/db/init:/docker-entrypoint-initdb.d:ro

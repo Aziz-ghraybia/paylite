@@ -1,0 +1,16 @@
+{
+  "name": "paylite-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o public/css/app.css --minify",
+    "build:pages": "tailwindcss -c tailwind.pages.config.js -i src/pages.css -o public/css/pages.css --minify",
+    "dev": "node dev-server.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "@fontsource/plus-jakarta-sans": "5.1.1",
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "material-symbols": "0.48.1"
+  }
+}

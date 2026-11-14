@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="../css/pages.css"></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="PayLite Logo" class="h-8 w-auto object-contain" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMzMTJFODEiLz48cGF0aCBkPSJNMjcgOCAxNCAyN2g5bC0yIDEzIDEzLTE5aC05eiIgZmlsbD0iI0Y0M0Y1RSIvPjwvc3ZnPg=="/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">PayLite</span></div><span class="px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wide">Personal Wallet</span></div><nav class="px-space-md py-space-sm flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-label-lg font-bold rounded-xl"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="send-&amp;-request" href="send.html"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span>Send &amp; Request</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="activity-&amp;-transactions" href="activity.html"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Activity &amp; Transactions</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="cards-&amp;-banks" href="links.html"><span class="material-symbols-outlined text-[20px]">account_balance</span><span>Cards &amp; Banks</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span>Analytics</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="profile.html"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-md flex flex-col gap-space-sm"><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Elena Rostova</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight truncate max-w-[110px]">elena.rostova@example.com</span></div></div><div class="flex items-center gap-0.5"><button class="p-1 text-secondary hover:text-on-secondary-container transition-colors" title="Security Shield Active" type="button"><span class="material-symbols-outlined text-[18px]">verified_user</span></button><button class="p-1 text-on-surface-variant hover:text-error transition-colors" title="Log Out" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">search</span><input class="w-full pl-10 pr-space-md py-2 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-xl outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search contacts, transactions, IBANs..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">EUR Balance</span><span class="font-label-md text-label-md text-on-surface font-bold">€14,820.50</span></div><button class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-tertiary-container text-on-tertiary font-label-md text-label-md hover:opacity-95 shadow-[0_4px_12px_rgba(244,63,94,0.2)] transition-all" type="button"><span class="material-symbols-outlined text-[18px]">send</span><span>Send Money</span></button><div class="flex items-center gap-space-xs cursor-pointer pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-64px)] flex flex-col justify-between"><div class="flex flex-col w-full">
+<div class="max-w-[1200px] w-full mx-auto px-margin-mobile md:px-margin py-6 flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span>Design System &amp; System States</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Shared States &amp; Feedback</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mt-1">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">Shared States &amp; System Feedback</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+            Reusable feedback patterns, toast notifications, confirmation modals, loading skeletons, error banners, and 404 exception states across the PayLite platform.
+          </p>
+</div>
+<div class="inline-flex items-center gap-2 self-start md:self-auto px-3 py-1.5 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Live Component Preview</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 p-1.5 bg-surface-container-high/60 rounded-xl w-fit">
+<a class="px-4 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all hover:text-primary-container" href="#toasts-modals">
+        Feedback &amp; Modals
+      </a>
+<a class="px-4 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container hover:text-on-surface" href="#loading-skeletons">
+        Loading &amp; Skeletons
+      </a>
+<a class="px-4 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container hover:text-on-surface" href="#exception-states">
+        Exception States &amp; 404
+      </a>
+</div>
+<div class="bg-error-container/60 rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-error/15 text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[24px]">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-error-container font-bold leading-snug">
+            Failed to synchronize recent transactions with SWIFT gateway
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 max-w-3xl">
+            Network connection interrupted while polling live ledger feeds. Showing cached records from 14:15 CET.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 self-end md:self-auto shrink-0">
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+          View API Health Status
+        </button>
+<button class="px-4 py-2 rounded-xl bg-error text-on-error font-label-md text-label-md shadow-sm hover:opacity-95 transition-opacity flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Reconnect Now</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="toasts-modals">
+<div class="lg:col-span-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Feedback Suite</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">01. Toast Stack</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Floating overlay queue</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex items-start gap-3.5 transition-transform hover:-translate-y-0.5">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed/50 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Transfer Initiated</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Just now</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                €1,250.00 sent to Marcus Vance via SEPA Instant.
+              </p>
+</div>
+<button aria-label="Dismiss toast" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex items-start gap-3.5 transition-transform hover:-translate-y-0.5">
+<div class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">error</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-error font-bold">Payment Rail Unavailable</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Wise multi-currency routing timed out. Funds were not deducted.
+              </p>
+<div class="mt-2.5">
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error font-bold hover:underline" type="button">
+<span>Retry Rail</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<button aria-label="Dismiss toast" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex items-start gap-3.5 transition-transform hover:-translate-y-0.5">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Scheduled Maintenance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">System</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                SEPA RT1 batch reconciliation scheduled at 02:00 UTC tonight.
+              </p>
+<div class="mt-2.5">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-bold hover:underline" href="#">
+<span>Learn more</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<button aria-label="Dismiss toast" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Modal System</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">02. Confirmation Guard</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">In-context Preview</span>
+</div>
+<div class="relative bg-surface-container-high/40 p-space-md md:p-space-lg rounded-xl flex items-center justify-center overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary-fixed/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-tertiary-fixed/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-xl shadow-xl p-space-lg flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-error font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span>Critical Action</span>
+</div>
+<button class="w-7 h-7 rounded-lg text-on-surface-variant hover:bg-surface-container flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Confirm Irreversible Wire Transfer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                You are about to transfer <span class="font-bold text-on-surface">€24,500.00</span> to Deutsche Bank AG <span class="font-mono text-on-surface">(DE89 1007 0000 0192 ...)</span>. Once submitted, real-time SEPA Instant rails cannot be recalled.
+              </p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Passkey Protected</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight">Requires Biometric Passkey / FIDO2 verification.</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-1">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" type="button">
+                Cancel
+              </button>
+<button class="px-4 py-2.5 rounded-xl bg-tertiary-container text-on-tertiary font-label-md text-label-md shadow-md hover:opacity-95 transition-opacity flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Authorize &amp; Send Funds</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4" id="loading-skeletons">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Data Loading Patterns</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">03. Shimmer Skeletons</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CSS Keyframe Shimmer Animations</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between min-h-[300px]">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container animate-pulse"></div>
+<div class="flex flex-col gap-1.5">
+<div class="w-24 h-3.5 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-16 h-2.5 bg-surface-container-high rounded-md animate-pulse"></div>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2 pt-2">
+<div class="w-28 h-3 bg-surface-container-high rounded-md animate-pulse"></div>
+<div class="w-56 h-10 bg-surface-container rounded-lg animate-pulse"></div>
+<div class="w-36 h-3 bg-surface-container-high rounded-md animate-pulse mt-1"></div>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-6">
+<div class="h-10 flex-1 bg-surface-container rounded-xl animate-pulse"></div>
+<div class="h-10 flex-1 bg-surface-container rounded-xl animate-pulse"></div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2">
+<div class="w-36 h-4 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-20 h-4 bg-surface-container-high rounded-md animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3.5 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container animate-pulse shrink-0"></div>
+<div class="flex flex-col gap-1.5 flex-1 max-w-[200px]">
+<div class="w-3/4 h-3.5 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-1/2 h-2.5 bg-surface-container-high rounded-md animate-pulse"></div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1.5">
+<div class="w-20 h-4 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-14 h-3 bg-surface-container-high rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3.5 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container animate-pulse shrink-0"></div>
+<div class="flex flex-col gap-1.5 flex-1 max-w-[200px]">
+<div class="w-2/3 h-3.5 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-1/3 h-2.5 bg-surface-container-high rounded-md animate-pulse"></div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1.5">
+<div class="w-16 h-4 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-14 h-3 bg-surface-container-high rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3.5 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container animate-pulse shrink-0"></div>
+<div class="flex flex-col gap-1.5 flex-1 max-w-[200px]">
+<div class="w-4/5 h-3.5 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-2/5 h-2.5 bg-surface-container-high rounded-md animate-pulse"></div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1.5">
+<div class="w-24 h-4 bg-surface-container rounded-md animate-pulse"></div>
+<div class="w-14 h-3 bg-surface-container-high rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4" id="exception-states">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Routing Exceptions</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">04. 404 Route Not Found</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full Embedded Viewport Spec</span>
+</div>
+<div class="relative bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden p-space-lg md:p-space-xl">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-surface-container-highest/60 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative max-w-xl mx-auto flex flex-col items-center text-center py-8">
+<div class="relative mb-2">
+<span class="font-currency-display text-[96px] md:text-[120px] font-extrabold tracking-tighter leading-none text-primary/15 select-none">
+              404
+            </span>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high shadow-md flex items-center justify-center text-primary transform rotate-6">
+<span class="material-symbols-outlined text-[36px]">explore_off</span>
+</div>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight mt-2">
+            This transaction route doesn't exist
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-md">
+            The account ledger, transaction link, or URL you're looking for has been moved, archived, or never existed in the PayLite network.
+          </p>
+<div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+<a class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-colors inline-flex items-center gap-2" href="dashboard.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Dashboard</span>
+</a>
+<a class="px-5 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="#">
+              Contact Support
+            </a>
+</div>
+<div class="flex flex-col items-center gap-2 mt-8 pt-6 w-full max-w-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Helpful Shortcuts</span>
+<div class="flex items-center justify-center gap-4 text-primary font-label-md text-label-md">
+<a class="hover:underline flex items-center gap-1" href="activity.html">
+<span>Recent Activity</span>
+</a>
+<span class="text-on-surface-variant">•</span>
+<a class="hover:underline flex items-center gap-1" href="send.html">
+<span>Send Money</span>
+</a>
+<span class="text-on-surface-variant">•</span>
+<a class="hover:underline flex items-center gap-1" href="profile.html">
+<span>Settings</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pb-8 flex flex-col items-center justify-center text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        PayLite is a demo app. All data is fictitious.
+      </p>
+</div>
+</div>
+</div></main></div></body></html>

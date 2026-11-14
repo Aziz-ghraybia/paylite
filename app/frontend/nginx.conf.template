@@ -1,0 +1,62 @@
+# Runs as a non-root user (see Dockerfile), so every path nginx writes to must already be writable:
+# the pid file and nginx's temp/cache directories are redirected under /tmp for that reason.
+pid /tmp/nginx.pid;
+worker_processes auto;
+
+events {
+  worker_connections 1024;
+}
+
+http {
+  include       /etc/nginx/mime.types;
+  default_type  application/octet-stream;
+  sendfile      on;
+
+  client_body_temp_path /tmp/client_temp;
+  proxy_temp_path        /tmp/proxy_temp;
+  fastcgi_temp_path      /tmp/fastcgi_temp;
+  uwsgi_temp_path        /tmp/uwsgi_temp;
+  scgi_temp_path         /tmp/scgi_temp;
+
+  # No server_tokens: do not advertise the nginx version in responses or error pages.
+  server_tokens off;
+
+  log_format demo '$remote_addr - [$time_local] "$request" $status $body_bytes_sent "$http_referer"';
+  access_log /dev/stdout demo;
+  error_log  /dev/stderr warn;
+
+  # The backend's hostname ("backend" in Compose, a Kubernetes Service name in k8s) is resolved
+  # per request rather than once at startup, using whatever DNS server the container itself uses
+  # (filled in by docker-entrypoint.sh from /etc/resolv.conf). This means nginx starts even if the
+  # backend isn't up yet, and follows it if its address changes later (e.g. after a pod restart).
+  resolver ${RESOLVER_IP} valid=10s;
+
+  server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location /api/ {
+      set $backend_upstream "backend:3000";
+      proxy_pass http://$backend_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Fonts and compiled CSS/JS: long cache, filenames don't change without a new build.
+    location ~* \.(?:css|js|woff2?)$ {
+      expires 30d;
+      add_header Cache-Control "public, max-age=2592000, immutable";
+    }
+
+    # Single-page app: anything else falls back to index.html so client-side hash routing works.
+    location / {
+      try_files $uri $uri/ /index.html;
+      add_header Cache-Control "no-cache";
+    }
+  }
+}

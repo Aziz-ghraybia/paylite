@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="../css/pages.css"></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="PayLite Logo" class="h-8 w-auto object-contain" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMzMTJFODEiLz48cGF0aCBkPSJNMjcgOCAxNCAyN2g5bC0yIDEzIDEzLTE5aC05eiIgZmlsbD0iI0Y0M0Y1RSIvPjwvc3ZnPg=="/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">PayLite</span></div><span class="px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wide">Personal Wallet</span></div><nav class="px-space-md py-space-sm flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-label-lg font-bold rounded-xl"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="send-&amp;-request" href="send.html"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span>Send &amp; Request</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="activity-&amp;-transactions" href="activity.html"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Activity &amp; Transactions</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="cards-&amp;-banks" href="links.html"><span class="material-symbols-outlined text-[20px]">account_balance</span><span>Cards &amp; Banks</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span>Analytics</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="profile.html"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-md flex flex-col gap-space-sm"><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Elena Rostova</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight truncate max-w-[110px]">elena.rostova@example.com</span></div></div><div class="flex items-center gap-0.5"><button class="p-1 text-secondary hover:text-on-secondary-container transition-colors" title="Security Shield Active" type="button"><span class="material-symbols-outlined text-[18px]">verified_user</span></button><button class="p-1 text-on-surface-variant hover:text-error transition-colors" title="Log Out" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">search</span><input class="w-full pl-10 pr-space-md py-2 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-xl outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search contacts, transactions, IBANs..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">EUR Balance</span><span class="font-label-md text-label-md text-on-surface font-bold">€14,820.50</span></div><button class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-tertiary-container text-on-tertiary font-label-md text-label-md hover:opacity-95 shadow-[0_4px_12px_rgba(244,63,94,0.2)] transition-all" type="button"><span class="material-symbols-outlined text-[18px]">send</span><span>Send Money</span></button><div class="flex items-center gap-space-xs cursor-pointer pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-64px)] flex flex-col justify-between"><div class="flex flex-col w-full">
+<!-- Toast Notification Bar (Sticky / Prominent) -->
+<div class="px-space-md sm:px-margin pt-space-md flex justify-end">
+<div class="flex items-start gap-space-sm bg-surface-container-lowest shadow-xl rounded-2xl p-space-md max-w-md w-full transition-all duration-300 transform translate-y-0" id="successToast">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1 min-w-0 pt-0.5">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Profile updated</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Live</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Your personal preferences and notification routing have been saved successfully.</p>
+</div>
+<button aria-label="Dismiss toast" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors shrink-0" onclick="document.getElementById('successToast').style.display='none'" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Header Area -->
+<header class="px-space-md sm:px-margin py-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant mb-space-xs">
+<a class="hover:text-primary transition-colors" href="#">Account</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Profile Settings</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Profile &amp; Preferences</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-1">Manage your verified personal credentials, communication channels, and digital wallet defaults.</p>
+</div>
+<!-- Quick Stat Chips -->
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="px-space-md py-2 bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">KYC Status</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">SEPA Tier 2 Verified</span>
+</div>
+</div>
+<div class="px-space-md py-2 bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">euro_symbol</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Base Currency</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">EUR (€)</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Grid Content -->
+<main class="px-space-md sm:px-margin pb-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Profile Snapshot & Locked Legal Credentials (5 cols) -->
+<section aria-label="Account Overview and Credentials" class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Card: Visual Avatar & Status Banner -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-36 h-36 bg-surface-container-high rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+<div class="flex items-start gap-space-md relative">
+<div class="relative shrink-0">
+<img class="w-20 h-20 rounded-full object-cover shadow-md" data-alt="High resolution professional portrait photo of Elena Rostova with calm approachable expression, warm ambient indoor lighting, studio quality, wearing modern indigo apparel matching FinTech styling" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/>
+<span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Elena Rostova</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">elena.rostova@example.com</p>
+<div class="mt-space-sm flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded-md font-bold">@erostova</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Personal EUR Wallet</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Daily Limit</span>
+<span class="font-label-lg text-label-lg text-on-surface font-bold mt-0.5">€50,000.00</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SEPA Instant</span>
+<span class="font-label-lg text-label-lg text-secondary font-bold mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Uncapped
+            </span>
+</div>
+</div>
+</article>
+<!-- Card 1: Account Information (Read-Only Identity) -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Header -->
+<header class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Account Information</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Verified SEPA Registry Data</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            Tier 2 Locked
+          </span>
+</header>
+<!-- Read-Only Field 1: Email Address -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1 relative group">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+              Primary Email
+              <span class="material-symbols-outlined text-[13px] text-outline cursor-help" title="Cryptographically anchored to your SEPA authentication credentials">lock</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Primary • Verified</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold select-all">elena.rostova@example.com</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+</div>
+</div>
+<!-- Read-Only Field 2: Account Role -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+              Account Role
+              <span class="material-symbols-outlined text-[13px] text-outline cursor-help" title="Standard verified consumer account with SEPA Instant enabled">info</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">SEPA Retail</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Personal Wallet Holder</span>
+<span class="material-symbols-outlined text-[16px] text-outline">badge</span>
+</div>
+</div>
+<!-- Read-Only Field 3: Member Since -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Member Since</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">2+ Years with PayLite</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">14 March 2022</span>
+<span class="material-symbols-outlined text-[16px] text-outline">event_available</span>
+</div>
+</div>
+<!-- Read-Only Field 4: PayLite Tag -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+              PayLite Handle
+              <span class="material-symbols-outlined text-[13px] text-outline cursor-help" title="Unique P2P identifier used for direct transfers without sharing IBAN">lock</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">P2P Enabled</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-lg text-label-lg text-primary font-bold select-all">@erostova</span>
+<button class="p-1 rounded text-outline hover:text-primary transition-colors" onclick="navigator.clipboard?.writeText('@erostova')" title="Copy PayLite ID" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Compliance Informational Callout -->
+<aside aria-label="Compliance notice" class="mt-space-xs p-space-sm rounded-xl bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">policy</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            To modify your verified legal identity or primary email, please contact 
+            <a class="text-primary font-bold hover:underline" href="#">PayLite Compliance Support</a>. Identity adjustments require re-verification under EU AML Directive 5.
+          </p>
+</aside>
+</article>
+</section>
+<!-- RIGHT COLUMN: Personal Details & Preferences Form (7 cols) -->
+<section aria-label="Editable Personal Preferences" class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Card 2: Editable Preferences Form Container -->
+<article class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<header class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Personal Details &amp; Preferences</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Update how you appear to counterparties and configure real-time notification routing.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+</div>
+</header>
+<!-- Form Elements -->
+<form class="flex flex-col gap-space-lg" id="profileForm" onsubmit="event.preventDefault(); document.getElementById('successToast').style.display='flex';">
+<!-- 2-Column Responsive Input Grid -->
+<fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-space-md border-0 p-0 m-0">
+<!-- Field 1: Full Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="fullNameInput">
+<span>Legal Full Name</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Displayed to payees</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant pointer-events-none">person</span>
+<input class="w-full pl-10 pr-space-md py-2.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all font-semibold" id="fullNameInput" type="text" value="Elena Rostova"/>
+</div>
+</div>
+<!-- Field 2: Phone Number with Country Flag -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="phoneInput">
+<span>Phone Number</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">SMS 2FA Active</span>
+</label>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-2.5 bg-surface-container-low rounded-xl shrink-0 font-label-md text-label-md text-on-surface">
+<span class="text-[16px]">🇩🇪</span>
+<span class="font-bold">+49</span>
+</div>
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant pointer-events-none">call</span>
+<input class="w-full pl-10 pr-space-md py-2.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all font-semibold" id="phoneInput" type="tel" value="+49 152 5550 1938"/>
+</div>
+</div>
+</div>
+<!-- Field 3: Preferred Currency Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="currencySelect">
+                Default Currency
+              </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant pointer-events-none">payments</span>
+<select class="w-full pl-10 pr-10 py-2.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 appearance-none transition-all font-semibold cursor-pointer" id="currencySelect">
+<option selected="" value="EUR">EUR (€) — Euro (Default SEPA)</option>
+<option value="USD">USD ($) — US Dollar</option>
+<option value="GBP">GBP (£) — British Pound</option>
+<option value="CHF">CHF (Fr) — Swiss Franc</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Field 4: Preferred Language Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="langSelect">
+                Interface Language
+              </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant pointer-events-none">language</span>
+<select class="w-full pl-10 pr-10 py-2.5 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 appearance-none transition-all font-semibold cursor-pointer" id="langSelect">
+<option selected="" value="en-GB">English (UK)</option>
+<option value="de-DE">Deutsch (Deutschland)</option>
+<option value="fr-FR">Français (France)</option>
+<option value="es-ES">Español (España)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</fieldset>
+<!-- Notification Channel Preferences Section -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between mb-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Notification Preferences</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Control real-time push, in-app badges, and critical security disclosures.</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Push &amp; Email</span>
+</div>
+<!-- Interactive Toggle 1: Instant Transaction Alerts (ON) -->
+<label class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-md cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-secondary-container">sync_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Instant Transaction Alerts</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Real-time push and email notifications for all incoming SEPA and outgoing payments.</span>
+</div>
+</div>
+<!-- Checkbox Switch Toggle -->
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary relative shrink-0"></div>
+</label>
+<!-- Interactive Toggle 2: Security & Login Alerts (ON) -->
+<label class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-md cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Security &amp; Login Alerts</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Immediate notifications for new device logins, API key usage, or credentials updates.</span>
+</div>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary relative shrink-0"></div>
+</label>
+<!-- Interactive Toggle 3: Marketing & Product Updates (OFF) -->
+<label class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-md cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">campaign</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Marketing &amp; Product Updates</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Periodic roundups, community webinars, and new feature release previews.</span>
+</div>
+</div>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary relative shrink-0"></div>
+</label>
+</div>
+<!-- Bottom Action Buttons Bar -->
+<footer class="pt-space-md flex flex-col sm:flex-row items-center justify-end gap-space-sm">
+<button class="w-full sm:w-auto px-space-lg py-3 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center font-bold" onclick="document.getElementById('profileForm').reset()" type="button">
+              Discard Changes
+            </button>
+<button class="w-full sm:w-auto px-space-lg py-3 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-95 shadow-[0_4px_16px_rgba(49,46,129,0.3)] transition-all flex items-center justify-center gap-space-xs font-bold" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Changes</span>
+</button>
+</footer>
+</form>
+</article>
+<!-- Security / Linked Methods Ribbon -->
+<article class="p-space-lg bg-surface-container-lowest rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px] text-on-secondary-container">fingerprint</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Two-Factor Authentication (FIDO2)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hardware security keys and Face ID biometrics active for rapid transfer confirmations.</p>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-xl bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors font-bold shrink-0" type="button">
+          Manage Keys
+        </button>
+</article>
+</section>
+</main>
+<!-- Mandatory Compliance Baseline Footer -->
+<footer class="w-full py-space-lg text-center mt-auto">
+<p class="font-body-sm text-body-sm text-outline">
+      PayLite is a demo app. All data is fictitious.
+    </p>
+</footer>
+</div></main></div></body></html>

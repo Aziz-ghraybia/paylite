@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="../css/pages.css"></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="PayLite Logo" class="h-8 w-auto object-contain" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMzMTJFODEiLz48cGF0aCBkPSJNMjcgOCAxNCAyN2g5bC0yIDEzIDEzLTE5aC05eiIgZmlsbD0iI0Y0M0Y1RSIvPjwvc3ZnPg=="/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">PayLite</span></div><span class="px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wide">Personal Wallet</span></div><nav class="px-space-md py-space-sm flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-label-lg font-bold rounded-xl"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="send-&-request" href="send.html"><span class="material-symbols-outlined text-[20px]">sync_alt</span><span>Send & Request</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 transition-colors bg-primary-container text-on-primary-container font-label-lg font-bold rounded-xl" data-path="activity-&-transactions" href="activity.html"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Activity & Transactions</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="cards-&-banks" href="links.html"><span class="material-symbols-outlined text-[20px]">account_balance</span><span>Cards & Banks</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span>Analytics</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="profile.html"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-md flex flex-col gap-space-sm"><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Elena Rostova</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight truncate max-w-[110px]">elena.rostova@example.com</span></div></div><div class="flex items-center gap-0.5"><button class="p-1 text-secondary hover:text-on-secondary-container transition-colors" title="Security Shield Active" type="button"><span class="material-symbols-outlined text-[18px]">verified_user</span></button><button class="p-1 text-on-surface-variant hover:text-error transition-colors" title="Log Out" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">search</span><input class="w-full pl-10 pr-space-md py-2 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-xl outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search contacts, transactions, IBANs..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">EUR Balance</span><span class="font-label-md text-label-md text-on-surface font-bold">€14,820.50</span></div><button class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-tertiary-container text-on-tertiary font-label-md text-label-md hover:opacity-95 shadow-[0_4px_12px_rgba(244,63,94,0.2)] transition-all" type="button"><span class="material-symbols-outlined text-[18px]">send</span><span>Send Money</span></button><div class="flex items-center gap-space-xs cursor-pointer pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzEyRTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNDgiIHk9IjYwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVI8L3RleHQ+PC9zdmc+"/><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-64px)] flex flex-col justify-between"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-space-md sm:px-space-lg py-space-lg flex flex-col gap-space-lg">
+<!-- Top Screen Header & Actions -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span>Ledger & Audit</span>
+<span>/</span>
+<span class="text-secondary font-bold">OCT 2024</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Activity & Statements</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Comprehensive transaction history, filters, and export options</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Date Range Filter Pill -->
+<div class="relative inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-xl bg-surface-container-lowest shadow-sm cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Last 30 Days (1 Oct – 31 Oct 2024)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Export Action Button -->
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-xl bg-surface-container-lowest shadow-sm hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all" id="exportBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">download</span>
+<span>Export CSV / PDF Statement</span>
+</button>
+</div>
+</div>
+<!-- Summary Metrics Row (3 Bento Metric Tiles) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Total Inflow -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-28 h-28 rounded-full bg-secondary-container/20 group-hover:scale-110 transition-transform pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-secondary-container/30 text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Total Inflow</span>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+<span>+14.2%</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="font-currency-display text-currency-display text-secondary tracking-tight">+€3,730.75 <span class="font-label-md text-label-md text-on-surface-variant tracking-normal">EUR</span></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">14 settled deposits & incoming peer transfers</p>
+</div>
+</div>
+<!-- Total Outflow -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-28 h-28 rounded-full bg-surface-container-high/40 group-hover:scale-110 transition-transform pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Total Outflow</span>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span>22 Orders</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="font-currency-display text-currency-display text-on-surface tracking-tight">-€1,824.10 <span class="font-label-md text-label-md text-on-surface-variant tracking-normal">EUR</span></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Subscribed services, contactless cards & wire transfers</p>
+</div>
+</div>
+<!-- Net Flow Balance -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-28 h-28 rounded-full bg-primary-container/10 group-hover:scale-110 transition-transform pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Net Liquidity Surge</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed/30 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+<span>+67.2% Saved</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="font-currency-display text-currency-display text-primary tracking-tight">+€1,906.65 <span class="font-label-md text-label-md text-on-surface-variant tracking-normal">EUR</span></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Net accumulated positive balance in Oct</p>
+</div>
+</div>
+</div>
+<!-- Filter & Search Controls Bar -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input Container -->
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full pl-10 pr-space-md py-2.5 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-xl outline-none focus:bg-surface-container-lowest shadow-inner transition-all" id="txSearch" placeholder="Search by recipient, business, IBAN, or reference..." type="text"/>
+</div>
+<!-- Segment Filter Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none" id="filterPillsContainer">
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm hover:opacity-95 transition-all" data-filter="all" type="button">
+          All (128)
+        </button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-filter="incoming" type="button">
+          Incoming (+€)
+        </button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-filter="outgoing" type="button">
+          Outgoing (-€)
+        </button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1" data-filter="pending" type="button">
+<span>Pending</span>
+<span class="w-4 h-4 rounded-full bg-error-container text-on-error-container text-[10px] flex items-center justify-center font-bold">2</span>
+</button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-filter="refunds" type="button">
+          Refunds
+        </button>
+</div>
+</div>
+<!-- Structured Transaction Ledger Feed -->
+<div class="flex flex-col gap-space-lg">
+<!-- GROUP: TODAY (24 OCT 2024) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wider uppercase">Today • 24 Oct 2024</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Daily Outflow: -€26.39</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Item 1: Spotify -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md border-b-0 group" onclick="toggleDetails('tx-1')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">headphones</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Spotify AB Stockholm</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Entertainment & Subscriptions</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Visa •••• 8824</span>
+<span>•</span>
+<span>14:32 CEST</span>
+<span>•</span>
+<span>Ref: SP-998240-EU</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">-€17.99 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-space-md"></div>
+<!-- Item 2: Boulangerie Paul Paris -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-2')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">bakery_dining</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Boulangerie Paul Paris</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Food & Dining</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Contactless POS • Terminal 4</span>
+<span>•</span>
+<span>08:15 CEST</span>
+<span>•</span>
+<span>Paris, FR</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">-€8.40 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP: YESTERDAY (23 OCT 2024) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wider uppercase">Yesterday • 23 Oct 2024</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Net: -€107.50</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Item 3: Sophie Martin (Incoming Split) -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-3')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center shrink-0 text-on-secondary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">person</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Sophie Martin</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm">Dinner split • PayLite P2P</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>PayLite Balance Instant</span>
+<span>•</span>
+<span>20:41 CEST</span>
+<span>•</span>
+<span>“Thanks for dinner! 🍕”</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-secondary font-extrabold tracking-tight">+€42.50 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-space-md"></div>
+<!-- Item 4: Wire Transfer to Lucas Weber (Pending) -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group bg-error-container/5" onclick="toggleDetails('tx-4')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 text-primary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">send_money</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Wire Transfer to Lucas Weber</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">SEPA Transfer</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex-wrap">
+<span class="font-mono">IBAN FR76 3000 6000 0112 3456 7890 123</span>
+<span>•</span>
+<span>11:14 CEST</span>
+<span>•</span>
+<span>Clearing Batch #4012</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">-€150.00 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[12px] text-tertiary">schedule</span>
+<span>Pending Clearance</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP: 22 OCT 2024 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wider uppercase">22 Oct 2024</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Daily Net: +€1,215.50</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Item 5: TechStudio GmbH Berlin -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-5')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center shrink-0 text-on-secondary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">TechStudio GmbH Berlin</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm">Client Payment (Invoice #1042)</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex-wrap">
+<span class="font-mono">IBAN DE89 3704 0044 •••• 21</span>
+<span>•</span>
+<span>16:02 CEST</span>
+<span>•</span>
+<span>B2B SEPA Instant</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-secondary font-extrabold tracking-tight">+€1,280.00 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-space-md"></div>
+<!-- Item 6: SNCF Connect Train Ticket -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-6')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">train</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">SNCF Connect Train Ticket</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Travel & Transit</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Visa •••• 8824</span>
+<span>•</span>
+<span>09:20 CEST</span>
+<span>•</span>
+<span>TGV InOui Lyon → Paris</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">-€64.50 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP: 20 OCT 2024 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-wider uppercase">20 Oct 2024</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Net: -€39.95</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Item 7: Amazon Europe S.a.r.l. -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-7')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Amazon Europe S.a.r.l.</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Electronics & Office</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Visa •••• 8824</span>
+<span>•</span>
+<span>19:12 CEST</span>
+<span>•</span>
+<span>Order #408-9921734</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">-€129.90 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-space-md"></div>
+<!-- Item 8: Refund: Zalando SE -->
+<div class="p-space-md hover:bg-surface-container-low/70 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-space-md group" onclick="toggleDetails('tx-8')">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center shrink-0 text-on-secondary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">keyboard_return</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Refund: Zalando SE</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm">Returned items order #8841</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Card Refund • Visa •••• 8824</span>
+<span>•</span>
+<span>14:05 CEST</span>
+<span>•</span>
+<span>ARN: 7458291038472</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-0.5 shrink-0">
+<span class="font-headline-sm text-headline-sm text-secondary font-extrabold tracking-tight">+€89.95 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">EUR</span></span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-secondary-container font-medium px-2 py-0.5 rounded-full bg-secondary-container/30">
+<span class="material-symbols-outlined text-[13px]">published_with_changes</span>
+<span>Refunded</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination & Bottom Controls -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md mt-space-sm">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        Showing <span class="font-bold text-on-surface">1 – 8</span> of <span class="font-bold text-on-surface">128</span> transactions
+      </div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center font-bold" type="button">1</button>
+<button class="w-8 h-8 rounded-xl text-on-surface-variant hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-xl text-on-surface-variant hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors" type="button">3</button>
+<span class="px-1 text-on-surface-variant font-bold text-body-sm">…</span>
+<button class="w-8 h-8 rounded-xl text-on-surface-variant hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors" type="button">16</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Slide-out Transaction Details Drawer Overlay (Modal preview) -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none flex justify-end" id="detailsDrawerOverlay" onclick="closeDetails()">
+<div class="w-full max-w-md bg-surface-container-lowest h-full shadow-2xl p-space-lg flex flex-col justify-between overflow-y-auto transform translate-x-full transition-transform duration-300" id="detailsDrawerPanel" onclick="event.stopPropagation()">
+<div class="flex flex-col gap-space-lg">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">receipt</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Transaction Details</span>
+</div>
+<button class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" onclick="closeDetails()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Big Amount Display -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 text-on-secondary-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[28px]" id="drawerIcon">domain</span>
+</div>
+<div class="font-currency-display text-currency-display text-on-surface" id="drawerAmount">+€1,280.00</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1" id="drawerTitle">TechStudio GmbH Berlin</div>
+<span class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-md text-label-md font-semibold" id="drawerBadge">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Settled • SEPA Instant</span>
+</span>
+</div>
+<!-- Data Breakdown List -->
+<div class="flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center justify-between py-2 border-b-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Transaction ID</span>
+<span class="font-label-md text-label-md font-mono text-on-surface" id="drawerTxId">TXN-88219034-EU</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Timestamp</span>
+<span class="font-label-md text-label-md text-on-surface" id="drawerTime">22 Oct 2024, 16:02:14 CEST</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Source Account</span>
+<span class="font-label-md text-label-md text-on-surface" id="drawerMethod">SEPA Instant Transfer</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Category</span>
+<span class="font-label-md text-label-md text-on-surface" id="drawerCat">Client Invoicing</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Network Fee</span>
+<span class="font-label-md text-label-md text-secondary font-bold">€0.00 (Fee waived)</span>
+</div>
+</div>
+<!-- Action Tools -->
+<div class="p-space-md rounded-xl bg-surface-container-high/30 flex flex-col gap-2">
+<div class="flex items-center gap-space-xs text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">security</span>
+<span>Cryptographic Verification</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Transaction signed and verified via European Central Bank TARGET Instant Settlement protocol.</p>
+</div>
+</div>
+<!-- Drawer Bottom Buttons -->
+<div class="flex flex-col gap-space-xs mt-space-lg">
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:opacity-95 shadow-md flex items-center justify-center gap-space-xs transition-opacity" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Download PDF VAT Receipt</span>
+</button>
+<button class="w-full py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors" onclick="closeDetails()" type="button">
+          Close
+        </button>
+</div>
+</div>
+</div>
+<!-- Inline Micro-Interactions Script -->
+<script>
+    function toggleDetails(id) {
+      const overlay = document.getElementById('detailsDrawerOverlay');
+      const panel = document.getElementById('detailsDrawerPanel');
+      
+      const sampleData = {
+        'tx-1': { title: 'Spotify AB Stockholm', amt: '-€17.99', icon: 'headphones', cat: 'Entertainment & Subscriptions', time: '24 Oct 2024, 14:32 CEST', id: 'TXN-SPOT-88241', method: 'Visa ****8824' },
+        'tx-2': { title: 'Boulangerie Paul Paris', amt: '-€8.40', icon: 'bakery_dining', cat: 'Food & Dining', time: '24 Oct 2024, 08:15 CEST', id: 'TXN-PAUL-00912', method: 'Contactless POS' },
+        'tx-3': { title: 'Sophie Martin', amt: '+€42.50', icon: 'person', cat: 'Personal Transfer', time: '23 Oct 2024, 20:41 CEST', id: 'TXN-P2P-77124', method: 'PayLite Balance' },
+        'tx-4': { title: 'Wire to Lucas Weber', amt: '-€150.00', icon: 'send_money', cat: 'SEPA Transfer', time: '23 Oct 2024, 11:14 CEST', id: 'TXN-SEPA-33901', method: 'Checking Account' },
+        'tx-5': { title: 'TechStudio GmbH Berlin', amt: '+€1,280.00', icon: 'domain', cat: 'Client Invoicing', time: '22 Oct 2024, 16:02 CEST', id: 'TXN-INV-1042', method: 'SEPA Instant Transfer' },
+        'tx-6': { title: 'SNCF Connect Train Ticket', amt: '-€64.50', icon: 'train', cat: 'Travel & Transit', time: '22 Oct 2024, 09:20 CEST', id: 'TXN-SNCF-66412', method: 'Visa ****8824' },
+        'tx-7': { title: 'Amazon Europe S.a.r.l.', amt: '-€129.90', icon: 'shopping_cart', cat: 'Electronics & Office', time: '20 Oct 2024, 19:12 CEST', id: 'TXN-AMZN-99182', method: 'Visa ****8824' },
+        'tx-8': { title: 'Refund: Zalando SE', amt: '+€89.95', icon: 'keyboard_return', cat: 'Returned Goods Order #8841', time: '20 Oct 2024, 14:05 CEST', id: 'TXN-ZAL-88419', method: 'Card Refund' },
+      };
+
+      const data = sampleData[id] || sampleData['tx-5'];
+      document.getElementById('drawerTitle').innerText = data.title;
+      document.getElementById('drawerAmount').innerText = data.amt;
+      document.getElementById('drawerIcon').innerText = data.icon;
+      document.getElementById('drawerCat').innerText = data.cat;
+      document.getElementById('drawerTime').innerText = data.time;
+      document.getElementById('drawerTxId').innerText = data.id;
+      document.getElementById('drawerMethod').innerText = data.method;
+
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100');
+      panel.classList.remove('translate-x-full');
+    }
+
+    function closeDetails() {
+      const overlay = document.getElementById('detailsDrawerOverlay');
+      const panel = document.getElementById('detailsDrawerPanel');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      overlay.classList.remove('opacity-100');
+      panel.classList.add('translate-x-full');
+    }
+
+    // Filter pill active state switching
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+        });
+        this.className = 'filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm hover:opacity-95 transition-all';
+      });
+    });
+
+    // Quick notification on export
+    document.getElementById('exportBtn').addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check</span><span>Export Generated!</span>';
+      setTimeout(() => {
+        this.innerHTML = originalText;
+      }, 2000);
+    });
+  </script>
+</div><footer class="w-full py-space-lg px-space-lg bg-surface-container-low/50 mt-space-xl"><div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><div class="flex flex-col gap-0.5"><p class="font-body-sm text-body-sm text-on-surface-variant font-medium">PayLite is a demo app. All data is fictitious.</p><p class="font-label-sm text-label-sm text-outline">Simulated electronic money institution platform sandbox for demonstration only.</p></div><div class="flex items-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">lock</span><span>256-bit SSL Encrypted</span></div><div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">verified</span><span>PCI DSS Compliant Demo</span></div><span class="text-outline">© 2024 PayLite Demo</span></div></div></footer></main></div></body></html>

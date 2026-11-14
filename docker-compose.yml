@@ -1,0 +1,47 @@
+# Full local stack: frontend (nginx) -> backend (Express) -> database (PostgreSQL).
+# Copy .env.example to .env first. For working on the backend alone without rebuilding an image
+# each time, use docker-compose.dev.yml (database only) with `npm run dev` instead.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paylite}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paylite-dev-fake}
+      POSTGRES_DB: ${POSTGRES_DB:-paylite}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./app/db/init:/docker-entrypoint-initdb.d:ro
+    # Not exposed to the host: only the backend needs to reach the database, and only inside
+    # this Compose network. Uncomment to inspect it directly with psql while developing.
+    # ports:
+    #   - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paylite} -d ${POSTGRES_DB:-paylite}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./app/backend
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-paylite}:${POSTGRES_PASSWORD:-paylite-dev-fake}@db:5432/${POSTGRES_DB:-paylite}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your .env file}
+    depends_on:
+      db:
+        condition: service_healthy
+    # Not published to the host in the normal flow (the browser only ever talks to the frontend,
+    # which proxies to this service by its Compose name). Left available for local debugging.
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  frontend:
+    build: ./app/frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  db-data:

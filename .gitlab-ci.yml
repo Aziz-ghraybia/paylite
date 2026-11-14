@@ -1,0 +1,134 @@
+# PayLite CI/CD pipeline.
+# Stage order (per the project brief): build -> tests -> SAST -> secrets -> dependencies ->
+# image build -> image scan -> deploy -> DAST. Only "build" and "test" exist so far; the
+# security stages are added one at a time in later merge requests, as the backlog describes.
+#
+# v0-vulnerable intentionally ships old, vulnerable dependencies, so later security jobs run in
+# report-only mode on that branch (allow_failure: true) and block for real everywhere else. See
+# ci/BLOCKING_POLICY.md once it exists.
+
+stages:
+  - build
+  - test
+  - sast        # Semgrep, added in a later merge request
+  - secrets
+  - dependencies # Trivy, added in a later merge request
+  - image       # build + push to GitLab's own container registry
+  - deploy      # kubectl apply, added once the Kubernetes manifests exist
+  - dast        # OWASP ZAP, added once the app is deployed and reachable
+
+variables:
+  NODE_IMAGE: "node:22-slim"
+  # Matches app/db/init: a fresh database for this pipeline run only, fictitious credentials.
+  POSTGRES_DB: paylite
+  POSTGRES_USER: paylite
+  POSTGRES_PASSWORD: paylite-dev-fake-ci
+  DATABASE_URL: "postgres://paylite:paylite-dev-fake-ci@db:5432/paylite"
+  JWT_SECRET: "ci-pipeline-fake-secret-not-real"
+  # Docker-in-Docker, for the image:build/push jobs below. TLS between the docker: client and
+  # the docker:dind service is on by default in recent docker:*-dind images.
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_TLS_VERIFY: "1"
+  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+
+backend:install:
+  stage: build
+  image: $NODE_IMAGE
+  cache:
+    key:
+      files: [app/backend/package-lock.json]
+    paths: [app/backend/node_modules]
+  script:
+    - cd app/backend
+    - npm ci --no-audit --no-fund
+  artifacts:
+    paths: [app/backend/node_modules]
+    expire_in: 1 hour
+
+backend:test:
+  stage: test
+  image: $NODE_IMAGE
+  needs: ["backend:install"]
+  # GitLab's services don't support mounting a custom /docker-entrypoint-initdb.d the way
+  # Docker Compose does, so the schema and seed are loaded by hand in before_script instead.
+  services:
+    - name: postgres:16
+      alias: db
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends postgresql-client
+    - >
+      for i in $(seq 1 30); do
+        pg_isready -h db -U "$POSTGRES_USER" -d "$POSTGRES_DB" && break
+        sleep 1
+      done
+    - psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f app/db/init/001_schema.sql
+    - psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f app/db/init/002_seed.sql
+  script:
+    - cd app/backend
+    - npm test
+  artifacts:
+    when: always
+    reports:
+      junit: app/backend/junit.xml
+
+frontend:build:
+  stage: build
+  image: $NODE_IMAGE
+  cache:
+    key:
+      files: [app/frontend/package-lock.json]
+    paths: [app/frontend/node_modules]
+  script:
+    - cd app/frontend
+    - npm ci --no-audit --no-fund
+    - npm run build:css
+  artifacts:
+    paths: [app/frontend/public/css/app.css]
+    expire_in: 1 hour
+
+secrets:scan:
+  stage: secrets
+  # The image's own ENTRYPOINT is ["gitleaks"]; it must be cleared so the Runner can execute
+  # the script line as a normal shell command instead of as an argument to that entrypoint.
+  image:
+    name: zricethezav/gitleaks:v8.21.2
+    entrypoint: [""]
+  needs: []
+  script:
+    # ci/.gitleaks.toml extends gitleaks' own default rules with one rule for this project's
+    # own planted flaw (F3, a hardcoded fallback secret), and allowlists that one rule only for
+    # the one file where it's meant to live (see that file's comments). Any OTHER secret,
+    # including a freshly introduced one or the same pattern in a different file, still fails.
+    - gitleaks detect --source . --config ci/.gitleaks.toml --redact -v
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+.image_job:
+  stage: image
+  image: docker:27
+  services:
+    - docker:27-dind
+  # Only push images for commits that might actually get deployed: the default branch and
+  # tags (v0-vulnerable, v1-hardened). Ordinary merge-request pipelines stop at the test/
+  # security stages above and don't push anything to the registry.
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+backend:image:
+  extends: .image_job
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE/backend:latest" ./app/backend
+    - docker push "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/backend:latest"
+
+frontend:image:
+  extends: .image_job
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE/frontend:latest" ./app/frontend
+    - docker push "$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/frontend:latest"
