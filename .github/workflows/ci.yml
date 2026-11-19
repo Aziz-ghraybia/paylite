@@ -1,0 +1,153 @@
+# PayLite CI/CD (GitHub Actions). Ported from the original GitLab CI pipeline; same stages and
+# reasoning, see ci/.gitleaks.toml and docs/architecture/decisions.md for why each piece exists.
+#
+# Stage order (per the project brief): build -> tests -> SAST -> secrets -> dependencies ->
+# image build -> image scan -> deploy -> DAST. SAST (Semgrep), dependency/image scanning
+# (Trivy), deploy and DAST are added in later merge requests.
+#
+# v0-vulnerable intentionally ships old, vulnerable dependencies; later security jobs will run
+# in report-only mode on that branch and block everywhere else, per ci/BLOCKING_POLICY.md.
+
+name: PayLite CI/CD
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v0-vulnerable", "v1-hardened"]
+  pull_request:
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  backend-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: app/backend
+
+  backend-test:
+    runs-on: ubuntu-latest
+    needs: [backend-install]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: paylite
+          POSTGRES_PASSWORD: paylite-dev-fake-ci
+          POSTGRES_DB: paylite
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U paylite -d paylite"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://paylite:paylite-dev-fake-ci@localhost:5432/paylite
+      JWT_SECRET: ci-pipeline-fake-secret-not-real
+      PGPASSWORD: paylite-dev-fake-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: app/backend
+      # GitHub's postgres service doesn't run a custom /docker-entrypoint-initdb.d either, so
+      # the schema and seed are loaded by hand here, same as the GitLab job did.
+      - name: Load schema and seed
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends postgresql-client
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f app/db/init/001_schema.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f app/db/init/002_seed.sql
+      - run: npm test
+        working-directory: app/backend
+      - name: Publish test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-junit-report
+          path: app/backend/junit.xml
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: app/frontend
+      - run: npm run build:css
+        working-directory: app/frontend
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # ci/.gitleaks.toml extends gitleaks' own default rules with one rule for this project's
+      # own planted flaw (F3, a hardcoded fallback secret), and allowlists that one rule only
+      # for the one file where it's meant to live. Any OTHER secret, including a freshly
+      # introduced one or the same pattern in a different file, still fails this job.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_CONFIG: ci/.gitleaks.toml
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Only images for commits that might actually get deployed: the default branch and the two
+  # project tags. Ordinary pull-request pipelines stop at the jobs above and push nothing.
+  backend-image:
+    runs-on: ubuntu-latest
+    needs: [backend-test, secrets-scan]
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v0-vulnerable') || startsWith(github.ref, 'refs/tags/v1-hardened')
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./app/backend
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+            ghcr.io/${{ github.repository }}/backend:latest
+
+  frontend-image:
+    runs-on: ubuntu-latest
+    needs: [frontend-build, secrets-scan]
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v0-vulnerable') || startsWith(github.ref, 'refs/tags/v1-hardened')
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./app/frontend
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/frontend:${{ github.sha }}
+            ghcr.io/${{ github.repository }}/frontend:latest
