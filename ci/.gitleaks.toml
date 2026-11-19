@@ -1,0 +1,20 @@
+# Extends gitleaks' own default rules (real secret patterns: AWS keys, private keys,
+# high-entropy tokens, etc.) with one rule for this project's own planted flaw (F3): a
+# hardcoded fallback secret used when an environment variable is missing.
+title = "PayLite gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "paylite-hardcoded-fallback-secret"
+description = "Hardcoded fallback value for a secret/token/password/key read from an environment variable"
+regex = '''(?i)(secret|token|password|api[_-]?key)\w*\s*:\s*process\.env\.[A-Z0-9_]+\s*\|\|\s*['"][^'"]{6,}['"]'''
+tags = ["paylite", "fallback-secret"]
+
+  # F3 is a flaw we keep on purpose in src/lib/config.js until the v1-hardening work (M7-04)
+  # removes it. Scoped to that one file only, so the job still fails on a genuinely new
+  # instance of this pattern anywhere else in the codebase. Not tied to a commit hash, so it
+  # survives rebasing, squashing, or anyone's first commit of this file.
+  [rules.allowlist]
+  paths = ['''app/backend/src/lib/config\.js''']
