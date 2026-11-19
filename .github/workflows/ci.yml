@@ -122,13 +122,17 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Docker image names must be all-lowercase, but a GitHub username/repo (github.repository)
+      # can contain uppercase letters, so it's lowercased into its own variable first.
+      - name: Compute lowercase image repository
+        run: echo "IMAGE_REPO=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@v6
         with:
           context: ./app/backend
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
-            ghcr.io/${{ github.repository }}/backend:latest
+            ghcr.io/${{ env.IMAGE_REPO }}/backend:${{ github.sha }}
+            ghcr.io/${{ env.IMAGE_REPO }}/backend:latest
 
   frontend-image:
     runs-on: ubuntu-latest
@@ -144,10 +148,12 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compute lowercase image repository
+        run: echo "IMAGE_REPO=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@v6
         with:
           context: ./app/frontend
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/frontend:${{ github.sha }}
-            ghcr.io/${{ github.repository }}/frontend:latest
+            ghcr.io/${{ env.IMAGE_REPO }}/frontend:${{ github.sha }}
+            ghcr.io/${{ env.IMAGE_REPO }}/frontend:latest
