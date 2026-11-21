@@ -2,8 +2,7 @@
 # reasoning, see ci/.gitleaks.toml and docs/architecture/decisions.md for why each piece exists.
 #
 # Stage order (per the project brief): build -> tests -> SAST -> secrets -> dependencies ->
-# image build -> image scan -> deploy -> DAST. SAST (Semgrep), dependency/image scanning
-# (Trivy), deploy and DAST are added in later merge requests.
+# image build -> image scan -> deploy -> DAST. Deploy and DAST are added in later merge requests.
 #
 # v0-vulnerable intentionally ships old, vulnerable dependencies; later security jobs will run
 # in report-only mode on that branch and block everywhere else, per ci/BLOCKING_POLICY.md.
@@ -105,6 +104,7 @@ jobs:
         env:
           GITLEAKS_CONFIG: ci/.gitleaks.toml
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   sast:
     runs-on: ubuntu-latest
     steps:
@@ -113,6 +113,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install semgrep
+      # Non-blocking for now (continue-on-error): the current codebase is pre-hardening and
+      # will legitimately trigger several of these rules by design (that's the point of
+      # v0-vulnerable). Flip this to blocking once v1-hardened exists to compare against
+      # (backlog M5-05).
       - name: Run Semgrep
         continue-on-error: true
         run: >
@@ -138,44 +142,15 @@ jobs:
         target: [app/backend, app/frontend]
     steps:
       - uses: actions/checkout@v4
+      # Pinned to v0.36.0's commit SHA rather than the tag name: aquasecurity/trivy-action has
+      # had tag-integrity issues tied to a past supply-chain incident, and a commit SHA can't be
+      # silently moved to point at different code the way a tag can.
       - name: Trivy filesystem scan (${{ matrix.target }})
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         continue-on-error: true
         with:
           scan-type: fs
           scan-ref: ${{ matrix.target }}
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-          format: table
-
-  image-scan:
-    runs-on: ubuntu-latest
-    needs: [backend-image, frontend-image]
-    permissions:
-      contents: read
-      packages: read
-    strategy:
-      matrix:
-        include:
-          - name: backend
-          - name: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      # Same lowercasing step as the image-build jobs: image names must be all-lowercase, but
-      # github.repository can contain uppercase letters.
-      - name: Compute lowercase image repository
-        run: echo "IMAGE_REPO=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
-      - name: Trivy image scan (${{ matrix.name }})
-        uses: aquasecurity/trivy-action@0.28.0
-        continue-on-error: true
-        with:
-          scan-type: image
-          image-ref: ghcr.io/${{ env.IMAGE_REPO }}/${{ matrix.name }}:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: "1"
           format: table
@@ -231,3 +206,35 @@ jobs:
           tags: |
             ghcr.io/${{ env.IMAGE_REPO }}/frontend:${{ github.sha }}
             ghcr.io/${{ env.IMAGE_REPO }}/frontend:latest
+
+  image-scan:
+    runs-on: ubuntu-latest
+    needs: [backend-image, frontend-image]
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      matrix:
+        include:
+          - name: backend
+          - name: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Same lowercasing step as the image-build jobs: image names must be all-lowercase, but
+      # github.repository can contain uppercase letters.
+      - name: Compute lowercase image repository
+        run: echo "IMAGE_REPO=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+      - name: Trivy image scan (${{ matrix.name }})
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        continue-on-error: true
+        with:
+          scan-type: image
+          image-ref: ghcr.io/${{ env.IMAGE_REPO }}/${{ matrix.name }}:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          format: table
