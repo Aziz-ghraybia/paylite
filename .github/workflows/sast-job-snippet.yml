@@ -1,0 +1,36 @@
+  # --- Add this job to .github/workflows/ci.yml (SAST stage) ---
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install semgrep
+      # Public, well-known OWASP/JS security rulesets, plus our own rule for this project's
+      # two SAST-catchable planted flaws (F1: SQL injection via template literal; F3: hardcoded
+      # fallback secret -- the same flaw Gitleaks also catches, intentionally, for corroboration
+      # in the vulnerability register). --error makes semgrep exit non-zero (fail the job) if
+      # anything is found; without it, semgrep always exits 0 regardless of findings.
+      # Non-blocking for now (continue-on-error): the current codebase is pre-hardening and
+      # will legitimately trigger several of these rules by design (that's the point of
+      # v0-vulnerable). Flip this to blocking once v1-hardened exists to compare against
+      # (backlog M5-05) -- remove continue-on-error, or gate it with an `if:` on the branch/tag,
+      # the same way image push is gated in ci.yml.
+      - name: Run Semgrep
+        continue-on-error: true
+        run: >
+          semgrep
+          --config=p/owasp-top-ten
+          --config=p/javascript
+          --config=./ci/semgrep-rules/paylite-rules.yml
+          --error
+          --sarif
+          --output=semgrep-results.sarif
+          app/backend/src
+      - name: Publish Semgrep report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-results
+          path: semgrep-results.sarif
