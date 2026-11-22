@@ -1,0 +1,22 @@
+rules:
+  - id: paylite-sql-injection-template-literal
+    languages: [javascript]
+    severity: ERROR
+    message: >
+      A template literal with an interpolated value is passed as a SQL query string. If the
+      interpolated value comes from user input (query params, body, etc.), this is a SQL
+      injection. Use a parameterized placeholder ($1, $2, ...) instead.
+    patterns:
+      - pattern: $DB.query(`...${$X}...`, ...)
+
+  - id: paylite-hardcoded-fallback-secret
+    languages: [javascript]
+    severity: ERROR
+    message: >
+      A secret/token/password falls back to a hardcoded literal when its environment variable
+      is missing. This should fail loudly instead (see docs on secret management).
+    patterns:
+      - pattern: process.env.$VAR || "..."
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i).*(SECRET|TOKEN|PASSWORD|KEY).*
