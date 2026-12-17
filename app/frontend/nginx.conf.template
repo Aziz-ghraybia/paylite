@@ -25,7 +25,8 @@ http {
   access_log /dev/stdout demo;
   error_log  /dev/stderr warn;
 
-  # The backend's hostname ("backend" in Compose, a Kubernetes Service name in k8s) is resolved
+  # The backend's hostname (BACKEND_HOST: "backend" by default for Compose, the Service's full
+  # cluster DNS name in k8s, because nginx's resolver ignores resolv.conf search domains) is resolved
   # per request rather than once at startup, using whatever DNS server the container itself uses
   # (filled in by docker-entrypoint.sh from /etc/resolv.conf). This means nginx starts even if the
   # backend isn't up yet, and follows it if its address changes later (e.g. after a pod restart).
@@ -38,7 +39,7 @@ http {
     index index.html;
 
     location /api/ {
-      set $backend_upstream "backend:3000";
+      set $backend_upstream "${BACKEND_HOST}:3000";
       proxy_pass http://$backend_upstream;
       proxy_http_version 1.1;
       proxy_set_header Host $host;
