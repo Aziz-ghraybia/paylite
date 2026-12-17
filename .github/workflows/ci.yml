@@ -91,6 +91,9 @@ jobs:
         working-directory: app/frontend
 
   secrets-scan:
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
