@@ -5,6 +5,7 @@ metadata:
   namespace: paylite
 spec:
   type: NodePort
+  externalTrafficPolicy: Local
   selector: {app: frontend}
   ports:
     - {name: http, port: 8080, targetPort: 8080, nodePort: 30090}

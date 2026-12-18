@@ -1,0 +1,18 @@
+groups:
+  - name: paylite
+    interval: 15s
+    rules:
+      - alert: PayLiteBruteForce
+        expr: |-
+          sum(count_over_time({app="backend"} |= `"msg":"login failed"` [5m])) > 10
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 10 failed logins in 5 minutes"
+      - alert: PayLiteSqlInjection
+        expr: |-
+          sum(count_over_time({app="frontend"} |~ `(?i)search=[^ ]*('|%27|--|union(%20|\+))` [5m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "SQL injection pattern in a transaction search"
