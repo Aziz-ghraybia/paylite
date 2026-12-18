@@ -29,7 +29,7 @@ router.post('/login', asyncHandler(async (req, res) => {
   const email = clean(req.body.email);
   const u = (await db.query('SELECT id, full_name, email, password_hash, role FROM users WHERE email = $1', [email])).rows[0];
   if (!u || !(await bcrypt.compare(String(req.body.password || ''), u.password_hash))) {
-    logger.warn('login failed', { email, ip: req.ip });
+    logger.warn('login failed', { userId: u?.id, ip: req.ip });
     throw new HttpError(401, 'Invalid email or password');
   }
   const token = jwt.sign({ id: u.id, role: u.role }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });

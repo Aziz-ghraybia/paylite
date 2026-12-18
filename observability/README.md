@@ -32,8 +32,6 @@ Passwords and password hashes, login tokens, the Authorization header, secrets, 
 
 ## Limits
 
-- The raw log files on the node still contain email addresses: the app logs them on a failed login, and
-  masking happens afterwards. Removing the field in the app is the complete fix.
 - Alerts are shown in Grafana, not sent by email or chat.
 - The injection rule matches text patterns. It misses obfuscated attacks and flags names like O'Brien.
 - The brute-force rule counts all users together, so it cannot tell which account is targeted.
