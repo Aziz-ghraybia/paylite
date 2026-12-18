@@ -10,6 +10,7 @@ ex() { kubectl -n "$ns" exec "$@" 2>/dev/null; }
 tcp() { if ex deploy/frontend -- nc -z -w 4 "$1" "$2"; then echo open; else echo blocked; fi; }
 
 echo "Testing $url"
+for _ in $(seq 1 15); do [ "$(code "$url/")" = 200 ] && break; sleep 2; done
 check "frontend page loads" "$(code "$url/")" 200
 check "frontend reaches backend" "$(code "$url/api/v1/health")" 200
 # Demo account from app/db/init/002_seed.sql (fictitious data). The token is never printed.

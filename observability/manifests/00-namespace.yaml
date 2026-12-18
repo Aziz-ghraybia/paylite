@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    # Promtail must read log files from the node (hostPath), which "baseline" and "restricted"
+    # forbid. Loki and Grafana still follow "restricted" in their own securityContext.
+    pod-security.kubernetes.io/enforce: privileged
